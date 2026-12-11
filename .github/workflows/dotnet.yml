@@ -16,15 +16,15 @@ jobs:
         include:
           - os: windows-latest
             runtime: win-x64
-            framework: net10.0-windows
+            framework: net11.0-windows
             file_name: XmlDocToMd.exe
           - os: ubuntu-latest
             runtime: linux-x64
-            framework: net10.0
+            framework: net11.0
             file_name: XmlDocToMd
           - os: ubuntu-latest
             runtime: linux-arm64
-            framework: net10.0
+            framework: net11.0
             file_name: XmlDocToMd
 
     steps:
@@ -33,7 +33,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore ./ROBdk97.XmlDocToMd.csproj
