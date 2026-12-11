@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<Version>1.0.1.8</Version>
-		<TargetFrameworks>net10.0-windows;net10.0</TargetFrameworks>
+		<Version>1.0.2.0</Version>
+		<TargetFrameworks>net11.0-windows;net11.0</TargetFrameworks>
 		<OutputType>Exe</OutputType>
 		<AssemblyTitle>ROBdk97.XmlDocToMd</AssemblyTitle>
 		<Authors>ROBdk97</Authors>
@@ -32,9 +32,9 @@
 		<PackageReference Include="CommandLineParser">
 			<Version>2.9.1</Version>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
 	</ItemGroup>
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(ConfigurationName)' == 'XMLtoMD' and '$(TargetFramework)' == 'net10.0-windows'">
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(ConfigurationName)' == 'XMLtoMD' and '$(TargetFramework)' == 'net11.0-windows'">
 		<Exec Command="call &quot;$(TargetDir)$(TargetName).exe&quot; -s &quot;$(ProjectDir)\&quot; -d &quot;$(ConfigurationName)&quot; -o &quot;$(ProjectDir)\&quot; -g -r -p &quot;$(ProjectDir)\&quot;" />
 	</Target>
 </Project>
